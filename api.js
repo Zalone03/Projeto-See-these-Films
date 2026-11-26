@@ -2,8 +2,8 @@ const API_KEY = "ede52ba8";
 const API_URL = "https://www.omdbapi.com/";
 
 
-async function buscarFilmes(termo) {
-    const endereco = `${API_URL}?apikey=${API_KEY}&s=${encodeURIComponent(termo)}`;
+async function buscarFilmes(termo, pagina) {
+    const endereco = `${API_URL}?apikey=${API_KEY}&s=${encodeURIComponent(termo)}&page=${pagina}`;
     const resposta = await fetch(endereco);
     const dados = await resposta.json();
 

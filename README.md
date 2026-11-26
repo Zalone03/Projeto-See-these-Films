@@ -1,6 +1,6 @@
 # See these Films
 
-Projeto da atividade de Ajax. A ideia é ter uma barra de pesquisa, digitar o nome de um filme e aparecer uma grade com os filmes encontrados (capa, nome, ano e tipo). Clicando em "Ver detalhes" abre um painel com mais coisas do filme.
+Projeto da atividade de Ajax. A ideia é ter uma barra de pesquisa, digitar o nome de um filme e aparecer uma grade com os filmes encontrados (capa, nome, ano e tipo). Clicando em "Ver detalhes" abre um painel com mais coisas do filme. Embaixo da grade tem os botões Anterior e Próxima pra passar as páginas.
 
 Pra rodar é só abrir o `index.html` no navegador. Não precisa instalar nada.
 
@@ -10,7 +10,7 @@ Arquivos:
 index.html   estrutura da página
 styles.css   visual
 api.js       só as chamadas pra API
-scripts.js   o resto (pegar o que foi digitado, montar os cards, abrir o painel)
+scripts.js   o resto (pegar o que foi digitado, montar os cards, paginação, abrir o painel)
 ```
 
 ---
@@ -47,7 +47,7 @@ Nomes: as classes estão em português e com hífen (`card-titulo`, `painel-caix
 
 ### Parte 3 - CSS
 
-Organizei de cima pra baixo na mesma ordem que aparece na tela: primeiro o reset e as tags (`*`, `body`, `input`, `button`), depois topo, busca, conteúdo, grade, card, capa, info do card, painel e por último a classe `escondido` e o celular.
+Organizei de cima pra baixo na mesma ordem que aparece na tela: primeiro o reset e as tags (`*`, `body`, `input`, `button`), depois topo, busca, conteúdo, grade, card, capa, info do card, paginação, painel e por último a classe `escondido`.
 
 A grade usa `grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))`. Peguei isso de um artigo do CSS-Tricks sobre grid. Ela coloca quantos cards couberem na linha, cada um com no mínimo 200px, e sem precisar de media query.
 
@@ -70,11 +70,13 @@ Usei `fetch` com `async/await`. Ajax é basicamente pedir dados pro servidor sem
 No `scripts.js` a ordem é:
 
 1. pegar os elementos da página com `getElementById`
-2. funções pequenas de ajuda (mostrar mensagem, limpar a grade, montar a imagem)
-3. criar card e mostrar a lista
-4. a pesquisa
-5. o painel de detalhes
-6. os eventos (submit, clique no X, clique fora)
+2. os valores fixos (`CAPA_VAZIA`, quantos filmes por página, limite de páginas) e as variáveis que mudam (`termoAtual`, `paginaAtual`, `totalPaginas`)
+3. funções pequenas de ajuda (mostrar mensagem, limpar a grade, montar a imagem, trocar imagem quebrada)
+4. criar card e mostrar a lista
+5. paginação
+6. a pesquisa
+7. o painel de detalhes
+8. os eventos (submit, Anterior, Próxima, clique no X, clique fora)
 
 Os cards são montados com template string (as crases) e `innerHTML`, porque dá pra ver o HTML do card do jeito que ele vai ficar. O `article` em si eu crio com `createElement` pra conseguir pegar o botão dele e colocar o evento de clique com o `imdbID` certo.
 
@@ -84,15 +86,32 @@ Os cards são montados com template string (as crases) e `innerHTML`, porque dá
 
 Fechar o painel clicando fora: comparo `evento.target === painel`. Se clicou na parte escura é o próprio painel, se clicou dentro da caixa branca o target é outra coisa e não fecha.
 
+### Parte 5 - paginação e capa quebrada
+
+Testando com "batman" apareceu "651 resultados" mas só 10 cards. Fui ver e a API manda de 10 em 10: o `totalResults` é o total, mas o `Search` só tem a página atual. Pra pegar as outras tem que mandar `page=2`, `page=3`... Na documentação diz que vai de 1 até 100.
+
+Fiz do jeito mais simples que pensei: botão Anterior, o texto "Página 1 de 66" e botão Próxima, embaixo da grade. Pra isso:
+
+- `buscarFilmes` agora recebe a página e coloca `&page=` no link.
+- No `scripts.js` criei três variáveis com `let` (porque mudam): o termo pesquisado, a página atual e o total de páginas. Guardo o termo porque quando clica em Próxima o campo pode ter sido mudado, e a página tem que ser da mesma busca.
+- Separei a busca em duas funções: `pesquisar` (quando envia o form, volta pra página 1) e `carregarPagina` (que vai na API com o termo e a página que estiverem guardados). Os botões Anterior e Próxima só mudam o número e chamam `carregarPagina` de novo.
+- Total de páginas = total de resultados dividido por 10, arredondado pra cima com `Math.ceil` (651 / 10 = 65,1, então 66 páginas). E com `Math.min` não passa de 100, que é o limite da API.
+- Na primeira página o Anterior fica desativado (`disabled`) e na última o Próxima. No CSS usei `:disabled` pra deixar cinza.
+- `window.scrollTo(0, 0)` volta pro topo quando troca de página, senão a pessoa continua lá embaixo vendo a página nova pelo fim.
+
+A paginação começa com a classe `escondido` e só aparece depois que uma busca dá certo.
+
+A capa quebrada: o filme "Batman v Superman: Dawn of Justice (Ultimate Edition)" tem um link no `Poster`, então não cai no caso do "N/A", mas o link não abre e ficava o ícone quebrado com o nome do filme por cima, bem feio. Toda imagem dispara um evento `error` quando não carrega, então fiz a função `trocarImagemQuebrada`: ela acha a `.capa` dentro do card (ou do painel) e, se der erro, troca a imagem inteira pela mesma caixa cinza "Sem imagem" usando `outerHTML`. Como agora o HTML da caixa cinza é usado em dois lugares, coloquei ele numa constante `CAPA_VAZIA`. Também coloquei fundo cinza na `.capa`, pra enquanto a imagem carrega não ficar um buraco branco.
+
 ### Coisas que ficaram de fora
 
-- A API devolve 10 resultados por vez. Tem o parâmetro `page=` pra paginação, mas não coloquei pra manter simples.
+- A API só deixa ir até a página 100, então em buscas com mais de 1000 resultados não dá pra ver todos.
 - Busca com 1 ou 2 letras a API responde "Too many results". Aparece em inglês mesmo ("Erro da API: Too many results."), não traduzi cada erro.
 - Se a chave parar de funcionar, dá pra pegar outra grátis em omdbapi.com/apikey.aspx (chega por e-mail e precisa clicar no link de ativação). É só trocar o `API_KEY` no `api.js`.
 
 ### Onde consultei
 
-- omdbapi.com (parâmetros `s`, `i`, `plot` e formato da resposta)
+- omdbapi.com (parâmetros `s`, `i`, `plot`, `page` e formato da resposta)
 - MDN: fetch, async function, try...catch, encodeURIComponent, addEventListener, classList, form
 - CSS-Tricks: guia de grid e o `auto-fill` com `minmax`
-- MDN: object-fit
+- MDN: object-fit, Math.ceil, Math.min, evento error da imagem, outerHTML, atributo disabled e :disabled
