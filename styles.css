@@ -1,0 +1,210 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f0f0;
+    color: #222222;
+}
+
+input {
+    font-family: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+.topo {
+    background-color: #1f1f1f;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+.titulo {
+    color: #f5c518;
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+
+.busca {
+    display: flex;
+    gap: 8px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.busca-campo {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+}
+
+.busca-botao {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #f5c518;
+    border: none;
+    border-radius: 4px;
+}
+
+.busca-botao:hover {
+    background-color: #e0b000;
+}
+
+
+.conteudo {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.mensagem {
+    margin-bottom: 20px;
+    color: #555555;
+}
+
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+
+.capa {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.capa-vazia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 300px;
+    background-color: #cccccc;
+    color: #666666;
+}
+
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
+    padding: 12px;
+}
+
+.card-titulo {
+    font-size: 16px;
+}
+
+.card-texto {
+    font-size: 14px;
+    color: #555555;
+}
+
+.card-botao {
+    margin-top: auto;
+    padding: 8px;
+    background-color: #1f1f1f;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+}
+
+.card-botao:hover {
+    background-color: #444444;
+}
+
+
+.painel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.painel-caixa {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 6px;
+}
+
+.painel-fechar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    background-color: #1f1f1f;
+    color: #ffffff;
+    font-weight: bold;
+    border: none;
+    border-radius: 50%;
+}
+
+
+.painel-conteudo {
+    display: flex;
+    gap: 20px;
+}
+
+.painel-capa {
+    width: 200px;
+    flex-shrink: 0;
+}
+
+.painel-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.painel-titulo {
+    font-size: 22px;
+    padding-right: 40px;
+}
+
+.painel-texto {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+
+.escondido {
+    display: none;
+}

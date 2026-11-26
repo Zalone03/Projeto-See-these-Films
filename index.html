@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>See these Films</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="topo">
+        <h1 class="titulo">See these Films</h1>
+
+        <form class="busca" id="formBusca">
+            <input class="busca-campo" id="campoBusca" type="text" placeholder="Digite o nome do filme..." required>
+            <button class="busca-botao" type="submit">Buscar</button>
+        </form>
+    </header>
+
+    <main class="conteudo">
+        <p class="mensagem" id="mensagem">Pesquise um filme para começar.</p>
+
+        <section class="grade" id="grade"></section>
+    </main>
+
+    <div class="painel escondido" id="painel">
+        <div class="painel-caixa">
+            <button class="painel-fechar" id="botaoFechar" type="button">X</button>
+
+            <div class="painel-conteudo" id="painelConteudo"></div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>
