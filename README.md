@@ -2,7 +2,7 @@
 
 Projeto da atividade de Ajax. A ideia é ter uma barra de pesquisa, digitar o nome de um filme e aparecer uma grade com os filmes encontrados (capa, nome, ano e tipo). Clicando em "Ver detalhes" abre um painel com mais coisas do filme. Embaixo da grade tem os botões Anterior e Próxima pra passar as páginas.
 
-Pra rodar é só abrir o `index.html` no navegador. Não precisa instalar nada.
+Pra rodar é só abrir o `index.html` no navegador ou pelo link [Projeto See these Films](https://zalone03.github.io/Projeto-See-these-Films/). Não precisa instalar nada.
 
 Arquivos:
 
